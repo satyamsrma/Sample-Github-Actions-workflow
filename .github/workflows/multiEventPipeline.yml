@@ -44,12 +44,12 @@ jobs:
     #         - name: "Running on pull request closed"
     #           run: echo "Running on pull request closed"
 
-    # on-workflow-dispatch: # Job 3
-    #     if: github.event_name == 'workflow_dispatch'
-    #     runs-on: ubuntu-latest
-    #     steps: # Steps to be executed in the job
-    #         - name: "Running on workflow dispatch" # Step 1
-    #           run: echo "Running on workflow dispatch"
+    on-workflow-dispatch: # Job 3, to run on workflow dispatch as well, bcz on clicking that button push or pull request event wont trigger
+        if: github.event_name == 'workflow_dispatch'
+        runs-on: ubuntu-latest
+        steps: # Steps to be executed in the job
+            - name: "Running on workflow dispatch" # Step 1
+              run: echo "Running on workflow dispatch"
 
     # on-schedule: # Job 4
     #     if: github.event_name == 'schedule'
