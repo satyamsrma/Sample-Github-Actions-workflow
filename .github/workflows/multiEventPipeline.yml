@@ -9,8 +9,8 @@ on:
     pull_request: # Event: Whenever a pull request is made to the repository
         branches:
             - master 
-    #     types:
-    #         - closed
+        types:
+            - closed #when we try to close a pull request this have to be setup
     #         - opened
     workflow_dispatch: 
     
@@ -37,14 +37,14 @@ jobs:
     #         - name: "Running on pull request opened"
     #           run: echo "Running on pull request opened"
     
-    # on-pull-request-closed:
-    #     if: github.event_name == 'pull_request' && github.event.action == 'closed'
-    #     runs-on: ubuntu-latest
-    #     steps:
-    #         - name: "Running on pull request closed"
-    #           run: echo "Running on pull request closed"
+    on-pull-request-closed:
+        if: github.event_name == 'pull_request' && github.event.action == 'closed'
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Running on pull request closed"
+              run: echo "Running on pull request closed"
 
-    on-workflow-dispatch: # Job 3, to run on workflow dispatch as well, bcz on clicking that button push or pull request event wont trigger
+    on-workflow-dispatch: # Job 3, to run on workflow dispatch as well, bcz on clicking that button push or pull request event wont trigger 
         if: github.event_name == 'workflow_dispatch'
         runs-on: ubuntu-latest
         steps: # Steps to be executed in the job
