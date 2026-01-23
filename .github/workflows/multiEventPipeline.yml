@@ -11,7 +11,7 @@ on:
             - master 
         types:
             - closed #when we try to close a pull request this have to be setup
-    #         - opened
+            - opened
     workflow_dispatch: 
     
 
